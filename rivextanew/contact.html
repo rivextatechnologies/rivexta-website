@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Rivexta Technologies LLP</title>
+  <meta name="description" content="Contact Rivexta Technologies LLP in Pune, Maharashtra. Email rivextatecnologies@gmail.com or call +91 9657081106 for your software, website, app, or AI project." />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Rivexta Technologies Home">
+        <img src="assets/logo.png" alt="Rivexta Technologies Logo" class="brand-logo" width="42" height="42" />
+        <div class="brand-text">
+          <span class="brand-name">RIVEXTA</span>
+          <span class="brand-sub">TECHNOLOGIES LLP</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html" class="nav-cta active">Get a Quote</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section contact-section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="eyebrow eyebrow-light">Let's Connect</span>
+            <h1>Let's Build Something Amazing Together</h1>
+            <p class="contact-lead">
+              Whether you're launching a startup, modernizing your business, or creating an
+              innovative digital product, Rivexta Technologies is ready to help transform your
+              ideas into reality.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">&#9742;</span>
+                <div>
+                  <span class="contact-label">Phone / Mobile</span>
+                  <a href="tel:+919657081106" class="contact-value">+91 9657081106</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">&#9993;</span>
+                <div>
+                  <span class="contact-label">Email Us</span>
+                  <a href="mailto:rivextatecnologies@gmail.com" class="contact-value">rivextatecnologies@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">&#9906;</span>
+                <div>
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Pune, Maharashtra</span>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">&#127760;</span>
+                <div>
+                  <span class="contact-label">Website</span>
+                  <a href="https://www.rivexta.com" class="contact-value">www.rivexta.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap">
+            <h2>Client Project Inquiry</h2>
+            <p class="form-sub">
+              Tell us about your project. Submissions are delivered to
+              <strong>rivextatecnologies@gmail.com</strong>.
+            </p>
+
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="clientName">Your Name *</label>
+                  <input type="text" id="clientName" name="name" maxlength="100" placeholder="e.g. Rahul Sharma" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="clientPhone">Phone / WhatsApp (Optional)</label>
+                  <input type="tel" id="clientPhone" name="phone" maxlength="20" placeholder="e.g. 98XXXXXXXX" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="clientEmail">Your Email *</label>
+                <input type="email" id="clientEmail" name="email" maxlength="120" placeholder="you@company.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="serviceType">Service Needed</label>
+                <select id="serviceType" name="service">
+                  <option value="Website Development (Starting ₹9,999)">Website Development (Starting &#8377;9,999)</option>
+                  <option value="Web Application Development (Starting ₹9,999)">Web Application Development (Starting &#8377;9,999)</option>
+                  <option value="Mobile Application (Starting ₹14,999)">Mobile Application (Starting &#8377;14,999)</option>
+                  <option value="Custom Software / ERP / CRM">Custom Software / ERP / CRM</option>
+                  <option value="AI Solutions &amp; Automation">AI Solutions &amp; Automation</option>
+                  <option value="Cloud &amp; Hosting">Cloud &amp; Hosting</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Digital Marketing / Maintenance">Digital Marketing / Maintenance</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="clientMessage">Project Details *</label>
+                <textarea id="clientMessage" name="message" rows="4" maxlength="2000" placeholder="Briefly describe your requirements, timeline, or goals..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-full">Send Inquiry</button>
+                <button type="button" id="copyDetailsBtn" class="btn btn-ghost btn-full">Copy Inquiry to Clipboard</button>
+              </div>
+
+              <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/logo.png" alt="Rivexta Logo" class="brand-logo" width="38" height="38" />
+          <div class="brand-text">
+            <span class="brand-name">RIVEXTA</span>
+            <span class="brand-sub">TECHNOLOGIES LLP</span>
+          </div>
+        </div>
+        <p class="footer-tagline">Turning Ideas into Intelligent Digital Solutions.</p>
+        <p class="footer-trademark">A Registered Trademark of Rivexta Group</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="careers.html">Careers (Work From Home)</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <a href="tel:+919657081106">+91 9657081106</a>
+        <a href="mailto:rivextatecnologies@gmail.com">rivextatecnologies@gmail.com</a>
+        <span>Pune, Maharashtra</span>
+        <a href="https://www.rivexta.com">www.rivexta.com</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 Rivexta Technologies LLP. All rights reserved.</span>
+        <span>Building the Future with Innovation</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
