@@ -35,7 +35,7 @@ Since your AWS free plan has ended, you can host this entire static website (`c:
 1. **Test your live domain:** Open `https://www.rivexta.com` and `https://rivexta.com` in an incognito window (DNS changes usually take 5–30 minutes, up to 24 hours).
 2. **Activate email forms (One-time):**
    - Submit one test inquiry on `https://www.rivexta.com/contact.html`.
-   - Open `rivextatecnologies@gmail.com` and click **Activate Form** in the email from FormSubmit.
+   - Open `rivextatechnologies@gmail.com` and click **Activate Form** in the email from FormSubmit.
    - Do the same once for `https://www.rivexta.com/careers.html` if prompted.
 3. **Stop AWS billing:** Once `www.rivexta.com` is confirmed working on Cloudflare Pages, log in to your **AWS Console** and **terminate/delete** your old EC2 instance, Elastic IP, Load Balancer, S3 bucket, or Route 53 hosted zone so AWS does not charge you anymore.
 

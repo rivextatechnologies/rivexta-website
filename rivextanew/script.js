@@ -1,6 +1,8 @@
 (() => {
-  const CONTACT_EMAIL = "rivextatecnologies@gmail.com";
-  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+  const FORMSUBMIT_EMAIL = "rivextatechnologies@gmail.com";
+  const PUBLIC_CONTACT_EMAIL = "contact@rivexta.com";
+  const PUBLIC_CAREERS_EMAIL = "careers@rivexta.com";
+  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORMSUBMIT_EMAIL}`;
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   // Mobile nav toggle
@@ -63,7 +65,7 @@
     el.classList.toggle("error", isError);
   }
 
-  function setupStaticForm({ formId, copyBtnId, feedbackId, getPayload }) {
+  function setupStaticForm({ formId, copyBtnId, feedbackId, displayEmail = PUBLIC_CONTACT_EMAIL, getPayload }) {
     const form = document.getElementById(formId);
     const copyBtn = document.getElementById(copyBtnId);
     const feedbackEl = document.getElementById(feedbackId);
@@ -108,18 +110,21 @@
             body: JSON.stringify(payload.fields),
           });
 
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+          const data = await response.json().catch(() => null);
+          if (!response.ok || (data && (data.success === false || data.success === "false"))) {
+            const msg = (data && data.message) ? data.message : `HTTP ${response.status}`;
+            throw new Error(msg);
           }
 
           setFeedback(
             feedbackEl,
-            `Submitted! Your message has been sent to ${CONTACT_EMAIL}.`
+            `Submitted! Your message has been sent to ${displayEmail}.`
           );
           form.reset();
           return;
-        } catch {
-          // Fall back to mailto below if offline or blocked
+        } catch (err) {
+          // Fall back to mailto below if offline, blocked, or not yet activated
+          console.warn("FormSubmit fallback:", err);
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
@@ -129,12 +134,12 @@
       }
 
       const mailtoUrl =
-        `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(payload.subject)}` +
+        `mailto:${displayEmail}?subject=${encodeURIComponent(payload.subject)}` +
         `&body=${encodeURIComponent(payload.plainBody)}`;
 
       setFeedback(
         feedbackEl,
-        `Opening your email app to send to ${CONTACT_EMAIL}...`
+        `Opening your email app to send to ${displayEmail}...`
       );
       window.location.href = mailtoUrl;
     });
@@ -144,17 +149,17 @@
         const payload = getPayload();
         if (!validate(payload)) return;
 
-        const clipboardText = `To: ${CONTACT_EMAIL}\nSubject: ${payload.subject}\n\n${payload.plainBody}`;
+        const clipboardText = `To: ${displayEmail}\nSubject: ${payload.subject}\n\n${payload.plainBody}`;
         try {
           await navigator.clipboard.writeText(clipboardText);
           setFeedback(
             feedbackEl,
-            `Copied! Paste and email it to ${CONTACT_EMAIL}.`
+            `Copied! Paste and email it to ${displayEmail}.`
           );
         } catch {
           setFeedback(
             feedbackEl,
-            `Please email your details directly to ${CONTACT_EMAIL}.`,
+            `Please email your details directly to ${displayEmail}.`,
             true
           );
         }
@@ -191,6 +196,7 @@
         fields: {
           _subject: subject,
           _template: "table",
+          _captcha: "false",
           Form_Type: "Client Project Inquiry",
           Name: name,
           Phone: phone || "Not provided",
@@ -229,6 +235,7 @@
     formId: "careersForm",
     copyBtnId: "copyCareerBtn",
     feedbackId: "careerFeedback",
+    displayEmail: PUBLIC_CAREERS_EMAIL,
     getPayload: () => {
       const role = roleSelect?.value || "Business Development Executive (Work From Home)";
       const name = applicantNameInput?.value.trim() || "";
@@ -259,6 +266,7 @@
         fields: {
           _subject: subject,
           _template: "table",
+          _captcha: "false",
           Form_Type: "Career Application",
           Position_Applied_For: role,
           Full_Name: name,
